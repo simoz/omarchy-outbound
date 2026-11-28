@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import qs.Commons
+import qs.Commons as Commons
 import "../ui" as Outbound
 
 Item {
@@ -27,11 +27,11 @@ Item {
             ];
         }
         function test_dropdown_contrast(data) {
-            var background = Color.background;
-            var foreground = Color.foreground;
+            var background = Commons.Color.background;
+            var foreground = Commons.Color.foreground;
             try {
-                Color.background = data.background;
-                Color.foreground = data.foreground;
+                Commons.Color.background = data.background;
+                Commons.Color.foreground = data.foreground;
                 choice.currentIndex = 0;
                 choice.forceActiveFocus();
                 keyClick(Qt.Key_Space);
@@ -49,8 +49,8 @@ Item {
                 tryCompare(choice.popup, "opened", false);
             } finally {
                 choice.popup.close();
-                Color.background = background;
-                Color.foreground = foreground;
+                Commons.Color.background = background;
+                Commons.Color.foreground = foreground;
             }
         }
     }

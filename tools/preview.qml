@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Window
 import QtCore as Core
 import Quickshell
-import qs.Commons
+import qs.Commons as Commons
 import ".." as Plugin
 import "../ui" as Outbound
 
@@ -65,10 +65,10 @@ ShellRoot {
             var palette = Quickshell.env("OUTBOUND_THEME");
             if (palette === "light" || palette === "dark") {
                 var light = palette === "light";
-                Color.shellValues = {};
-                Color.background = light ? "#f5f2e8" : "#061017";
-                Color.foreground = light ? "#202a30" : "#c8e5eb";
-                Color.accent = light ? "#23595b" : "#53d6e8";
+                Commons.Color.shellValues = {};
+                Commons.Color.background = light ? "#f5f2e8" : "#061017";
+                Commons.Color.foreground = light ? "#202a30" : "#c8e5eb";
+                Commons.Color.accent = light ? "#23595b" : "#53d6e8";
             }
             if (Quickshell.env("OUTBOUND_BENCHMARK")) {
                 previousTick = Date.now();

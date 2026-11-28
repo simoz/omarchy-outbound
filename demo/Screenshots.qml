@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Window
 import Quickshell
-import qs.Commons
+import qs.Commons as Commons
 import "plugin" as Plugin
 import "plugin/ui" as Outbound
 
@@ -59,7 +59,7 @@ ShellRoot {
         id: window
         visible: true
         width: 1280; height: 1080
-        color: Color.background
+        color: Commons.Color.background
         Component.onCompleted: service.setView(window, true)
         Outbound.Dashboard {
             id: board

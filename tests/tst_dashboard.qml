@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import qs.Commons
+import qs.Commons as Commons
 import ".." as Plugin
 import "fixtures/Connections.js" as Fixture
 import "../ui" as Outbound
@@ -410,8 +410,8 @@ Item {
             dashboard.globe.rotating = false;
         }
         function test_theme_reacts_and_copy_uses_selected_row() {
-            var before = Color.foreground;
-            Color.foreground = "#192837";
+            var before = Commons.Color.foreground;
+            Commons.Color.foreground = "#192837";
             wait(10);
             compare(dashboard.searchField.color.toString(), "#192837");
             var button = findChild(dashboard, "copyIpButton");
@@ -422,7 +422,7 @@ Item {
             compare(copySpy.signalArguments[0][0], "2001:db8::1");
             service.family = "IPv4";
             verify(!button.enabled);
-            Color.foreground = before;
+            Commons.Color.foreground = before;
         }
         function test_list_keyboard_reaches_virtualized_rows() {
             service.liveRows = Fixture.connections("busy");

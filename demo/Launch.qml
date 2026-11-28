@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Window
 import Quickshell
-import qs.Commons
+import qs.Commons as Commons
 import "plugin" as Plugin
 import "plugin/ui" as Outbound
 
@@ -242,14 +242,14 @@ ShellRoot {
         id: window
         visible: true
         width: 1080; height: 1080
-        color: Color.background
+        color: Commons.Color.background
         Component.onCompleted: service.setView(window, true)
         Item {
             id: stage
             // Fixed size: the offscreen platform may not honour the window size.
             width: 1080; height: 1080
             clip: true
-            Rectangle { anchors.fill: parent; color: Color.background }
+            Rectangle { anchors.fill: parent; color: Commons.Color.background }
             Item {
                 id: dashboard
                 property alias globe: board.globe
@@ -348,7 +348,7 @@ ShellRoot {
             // Title card: logo, name and tagline, with a short build into the drop.
             Rectangle {
                 anchors.fill: parent
-                color: Color.background
+                color: Commons.Color.background
                 visible: root.t < root.drop
                 Column {
                     anchors.centerIn: parent
@@ -372,7 +372,7 @@ ShellRoot {
             // End card with the install command; the logo pulses on the beat.
             Rectangle {
                 anchors.fill: parent
-                color: Color.background
+                color: Commons.Color.background
                 visible: root.t >= 24.0
                 Column {
                     anchors.centerIn: parent
