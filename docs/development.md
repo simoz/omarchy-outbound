@@ -217,7 +217,8 @@ before sharing them. Offscreen rendering is not a real desktop integration test.
 `demo/run` renders README stills and videos offscreen from the fictional
 collector `demo/fixtures/outbound-engine`, in temporary Quickshell and XDG
 directories with `TZ=UTC`; it never starts the real collector or changes the
-bar. Regenerate the stills after visible UI changes:
+bar. Stills are saved as undithered 256-color palette PNGs through `ffmpeg`,
+about a third of the lossless size. Regenerate them after visible UI changes:
 
 ```bash
 DEMO_SCENE=Screenshots DEMO_STILLS=/tmp/outbound-shots demo/run

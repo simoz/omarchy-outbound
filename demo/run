@@ -30,11 +30,18 @@ export QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-offscreen}" QT_SCALE_FACTOR="${DEMO_S
 [[ -x "$OUTBOUND_BACKEND" ]] || { printf 'Fixture engine missing\n' >&2; exit 1; }
 
 qs -p "$work/shell" 2>&1 | grep -E "DEMO_COMPLETE|ERROR|Error|error" || true
-# DEMO_STILLS copies named stills (Screenshots scene) to a directory instead of encoding video.
+# DEMO_STILLS saves named stills (Screenshots scene) to a directory instead of encoding video.
 if [[ -n "${DEMO_STILLS:-}" ]]; then
   mkdir -p "$DEMO_STILLS"
   compgen -G "$work/frames/*.png" >/dev/null || { printf 'No stills rendered\n' >&2; exit 1; }
-  cp "$work/frames"/*.png "$DEMO_STILLS/"
+  # The grabs are opaque: a 256-color palette per still cuts them to about a
+  # third (lossy, faint steps only in the glow gradients). Undithered output is
+  # smaller and keeps flat panels and text clean.
+  for still in "$work/frames"/*.png; do
+    ffmpeg -loglevel error -y -i "$still" \
+      -vf "split[a][b];[a]palettegen=max_colors=256:reserve_transparent=0:stats_mode=full[p];[b][p]paletteuse=dither=none" \
+      -pred none -compression_level 9 "$DEMO_STILLS/${still##*/}"
+  done
   printf 'Stills → %s\n' "$DEMO_STILLS"; exit 0
 fi
 count=$(find "$work/frames" -name 'f*.png' | wc -l)
