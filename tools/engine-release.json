@@ -1,13 +1,13 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "assets": {
     "x86_64": {
-      "name": "outbound-engine-0.3.0-linux-x86_64.tar.gz",
-      "sha256": "352af438047967c6f7c481559170016d38eec9dd4e078dea27964428e95afe67"
+      "name": "outbound-engine-0.3.1-linux-x86_64.tar.gz",
+      "sha256": "d9599d0ad97b081549dd35c90f0f2b731ce9ccee49b44c8de6045b889e752b12"
     },
     "aarch64": {
-      "name": "outbound-engine-0.3.0-linux-aarch64.tar.gz",
-      "sha256": "ff9cf2ade127c52ed24304be1bd329bdbdf51531478dad745ea018491edc2568"
+      "name": "outbound-engine-0.3.1-linux-aarch64.tar.gz",
+      "sha256": "62dd8065b8e6ce4eb158dce1290df6bba1a6ae38385a360185f82b464b496807"
     }
   }
 }
